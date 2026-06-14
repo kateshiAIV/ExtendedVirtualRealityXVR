@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bhdjxbfmurn2d"]
+
+[ext_resource type="Script" uid="uid://chf0aaofwh33a" path="res://node_3d.gd" id="1_a202f"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_noarx"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_a0tk4"]
+
+[node name="Node3D" type="Node3D" unique_id=667460836]
+script = ExtResource("1_a202f")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=868275617]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1683785075]
+
+[node name="LeftController" type="XRController3D" parent="XROrigin3D" unique_id=1061433590]
+tracker = &"left_hand"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/LeftController" unique_id=1500900220]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="RightController" type="XRController3D" parent="XROrigin3D" unique_id=983618433]
+tracker = &"right_hand"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/RightController" unique_id=1023646405]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+mesh = SubResource("BoxMesh_a0tk4")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1687458775]
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=833071945]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Enter VR"
